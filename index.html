@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10131f" />
+    <title>Neon Snake</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Neon Snake home">
+          <span class="brand-icon" aria-hidden="true">✦</span>
+          <span>ARCADE<span class="wordmark-light">/01</span></span>
+        </a>
+        <span class="status-pill"><span class="status-dot"></span> READY TO PLAY</span>
+      </header>
+
+      <section class="game-layout" aria-label="Neon Snake game">
+        <div class="game-main">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">THE CLASSIC, REWIRED</p>
+              <h1>Neon <span>Snake</span></h1>
+              <p class="subtitle">Eat, grow, and try not to run into yourself.</p>
+            </div>
+            <button class="icon-button" id="sound-button" type="button" aria-label="Toggle sound" title="Toggle sound">
+              <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
+            </button>
+          </div>
+
+          <div class="score-row">
+            <div class="score-card">
+              <span class="score-label">SCORE</span>
+              <strong id="score">000</strong>
+            </div>
+            <div class="score-card best-card">
+              <span class="score-label">BEST</span>
+              <strong id="best-score">000</strong>
+            </div>
+            <button class="icon-button pause-button" id="pause-button" type="button" aria-label="Pause game" title="Pause game" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+            </button>
+          </div>
+
+          <div class="board-wrap">
+            <canvas id="game-board" width="600" height="600" aria-label="Snake game board" role="img"></canvas>
+            <div class="game-overlay" id="game-overlay">
+              <div class="overlay-card">
+                <span class="overlay-icon" id="overlay-icon">✦</span>
+                <p class="eyebrow" id="overlay-eyebrow">A LITTLE ARCADE MAGIC</p>
+                <h2 id="overlay-title">Ready, player one?</h2>
+                <p id="overlay-copy">Use the arrow keys or WASD to guide your snake.</p>
+                <button class="play-button" id="play-button" type="button">
+                  <span id="play-label">Start game</span><span aria-hidden="true">↗</span>
+                </button>
+                <span class="keyboard-hint">OR PRESS <kbd>SPACE</kbd></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mobile-controls" aria-label="Touch controls">
+            <button type="button" data-direction="up" aria-label="Move up">↑</button>
+            <div>
+              <button type="button" data-direction="left" aria-label="Move left">←</button>
+              <button type="button" data-direction="down" aria-label="Move down">↓</button>
+              <button type="button" data-direction="right" aria-label="Move right">→</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="panel-card how-to">
+            <div class="panel-title"><span class="panel-number">01</span><h2>How to play</h2></div>
+            <p>Chase the glowing dots to grow your snake. The longer you get, the trickier it gets.</p>
+            <div class="key-guide">
+              <span class="key-cluster"><kbd>↑</kbd><span><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span></span>
+              <span class="or-label">OR</span>
+              <span class="wasd"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+            </div>
+            <div class="tip"><span aria-hidden="true">✦</span> Don’t hit the walls or your own tail!</div>
+          </div>
+
+          <div class="panel-card stats-card">
+            <div class="panel-title"><span class="panel-number">02</span><h2>Game stats</h2></div>
+            <div class="stat-line"><span>Food collected</span><strong id="food-count">0</strong></div>
+            <div class="stat-line"><span>Speed</span><strong id="speed-level">1×</strong></div>
+            <div class="stat-line"><span>Best score</span><strong id="side-best-score">000</strong></div>
+          </div>
+
+          <p class="footer-note">MADE FOR YOUR NEXT “ONE MORE ROUND”</p>
+        </aside>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
